@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFROGATE CAMP - منصة التدريب والريادة الدولية</title>
+  <meta name="description" content="منصة التسجيل الرسمية لمخيم AFROGATE CAMP الدولي للقيادة، الابتكار، والتدريب. سجل مشروعك الريادي الآن وانضم إلى نخبة القادة والمبتكرين.">
+  
+  <!-- Google Fonts: Cairo (Arabic) & Outfit (French/English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for modern visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Supabase JS Library (Local version for offline/local stability) -->
+  <script src="assets/supabase.js"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+
+  <!-- Interactive Parallax Background Canvas -->
+  <canvas id="interactive-bg-canvas"></canvas>
+  <div class="background-decorations">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+  </div>
+
+  <!-- Header (Glassmorphism Navbar) -->
+  <header id="main-header" class="glass-header">
+    <div class="header-container">
+      <!-- Right: Logo -->
+      <a href="#home" class="logo-container" id="header-logo-link">
+        <img src="assets/logo.png" alt="AFROGATE CAMP Logo" class="brand-logo" id="brand-logo-img">
+      </a>
+
+      <!-- Center: Navigation Menu -->
+      <nav class="nav-menu" id="navigation-menu-bar">
+        <ul>
+          <li><a href="#home" class="nav-link active" id="nav-home" data-key="nav_home">الرئيسية</a></li>
+          <li><a href="#register" class="nav-link" id="nav-register" data-key="nav_register">التسجيل</a></li>
+          <li><a href="#contact" class="nav-link" id="nav-contact" data-key="nav_contact">تواصل معنا</a></li>
+          <li><a href="#dashboard" class="nav-link" id="nav-dashboard" data-key="nav_dashboard">لوحة المشرف</a></li>
+        </ul>
+      </nav>
+
+      <!-- Left: Language Switcher -->
+      <div class="language-switcher-container">
+        <button class="lang-btn" id="lang-switcher-btn" aria-label="Switch Language">
+          <span class="flag-icon" id="lang-flag">🇩🇿</span>
+          <span class="lang-text" id="lang-name">العربية</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="main-content">
+
+    <!-- HOME / HERO SECTION -->
+    <section id="home" class="hero-section active-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title" id="hero-main-title">
+            <span class="gradient-text">AFROGATE CAMP</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-sub-title" data-key="hero_subtitle">
+            المخيم الدولي الرائد للقيادة والابتكار والتدريب الاحترافي. نجمع الطبيعة، التكنولوجيا، والريادة لتمكين الجيل القادم من قادة الأعمال وأصحاب المشاريع الابتكارية.
+          </p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary" id="hero-cta-btn" data-key="hero_cta">سجل الآن</a>
+            <a href="#contact" class="btn btn-secondary" id="hero-sec-btn" data-key="hero_secondary">تواصل معنا</a>
+          </div>
+        </div>
+
+        <!-- 3D Float Glass Cards Container -->
+        <div class="hero-cards-grid">
+          <div class="float-card glass-card card-2" id="info-card-2">
+            <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="card-title" data-key="card2_title">ريادة وتكنولوجيا</h3>
+            <p class="card-desc" data-key="card2_desc">تمكين المشاريع الابتكارية ودعم الطلاب وخريجي القرار 1275.</p>
+          </div>
+          <div class="float-card glass-card card-3" id="info-card-3">
+            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="card-title" data-key="card3_title">نمو وتكامل</h3>
+            <p class="card-desc" data-key="card3_desc">الحصول على وسم مشروع مبتكر/مؤسسة ناشئة وتسهيل سبل التمويل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION SECTION -->
+    <section id="register" class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center" id="register-section-heading" data-key="register_title">استمارة التسجيل في المخيم</h2>
+        <p class="section-subtitle text-center" id="register-section-sub" data-key="register_subtitle">يرجى إدخال البيانات الخاصة بمشروعك بدقة للانضمام إلينا</p>
+      </div>
+
+      <!-- Closed Registration Notice -->
+      <div id="closed-registration-notice" class="glass-card closed-notice text-center" style="display: none;">
+        <div class="closed-notice-icon"><i class="fa-solid fa-lock"></i></div>
+        <h3 class="closed-notice-title" data-key="closed_notice_title">التسجيلات مغلقة حالياً</h3>
+        <p class="closed-notice-desc" data-key="closed_notice_desc">نشكرك على اهتمامك بـ AFROGATE CAMP. التسجيلات مغلقة حالياً، ترقبوا الإعلان عن دفعاتنا القادمة قريباً.</p>
+      </div>
+
+      <div class="form-wrapper glass-card" id="registration-form-wrapper">
+        <form id="camper-registration-form" novalidate>
+          <div class="form-grid">
+            <!-- Full Name & Phone & Email -->
+            <div class="form-group">
+              <label for="reg-full-name" data-key="label_full_name">الاسم واللقب</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="reg-full-name" name="full_name" required placeholder="أدخل اسمك الكامل">
+              </div>
+              <span class="error-message" id="err-full-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone" data-key="label_phone">رقم الهاتف</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="reg-phone" name="phone" required placeholder="05XXXXXXXX / 06XXXXXXXX">
+              </div>
+              <span class="error-message" id="err-phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email" data-key="label_email">البريد الإلكتروني</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="reg-email" name="email" required placeholder="example@email.com">
+              </div>
+              <span class="error-message" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-project-name" data-key="label_project_name">اسم المشروع</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lightbulb input-icon"></i>
+                <input type="text" id="reg-project-name" name="project_name" required placeholder="اسم فكرة مشروعك أو مؤسستك">
+              </div>
+              <span class="error-message" id="err-project-name"></span>
+            </div>
+
+            <!-- Dropdowns Yes/No -->
+            <div class="form-group">
+              <label for="reg-is-graduate" data-key="label_is_graduate">هل أنت متخرج؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-award select-icon"></i>
+                <select id="reg-is-graduate" name="is_graduate" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-is-graduate"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-is-student" data-key="label_is_student">هل أنت طالب؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-book-open select-icon"></i>
+                <select id="reg-is-student" name="is_student" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-is-student"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-is-startup-owner" data-key="label_is_startup">صاحب مؤسسة ناشئة أو مؤسسة مصغرة؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-briefcase select-icon"></i>
+                <select id="reg-is-startup-owner" name="is_startup_owner" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-is-startup-owner"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-has-label" data-key="label_has_label">هل أنت متحصل على وسم LABEL؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-tags select-icon"></i>
+                <select id="reg-has-label" name="has_label" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-has-label"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-has-funding" data-key="label_has_funding">هل أنت مستفيد من تمويل؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-wallet select-icon"></i>
+                <select id="reg-has-funding" name="has_funding" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-has-funding"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-is-realized" data-key="label_is_realized">هل مشروعك مجسد على أرض الواقع؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-map-location-dot select-icon"></i>
+                <select id="reg-is-realized" name="is_realized" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-is-realized"></span>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="reg-is-1275" data-key="label_is_1275">هل أنت متخرج ضمن القرار 1275 (مؤسسة ناشئة - براءة اختراع)؟</label>
+              <div class="select-wrapper">
+                <i class="fa-solid fa-scroll select-icon"></i>
+                <select id="reg-is-1275" name="is_1275" required>
+                  <option value="" disabled selected data-key="opt_select">اختر من القائمة...</option>
+                  <option value="نعم" data-key="opt_yes">نعم</option>
+                  <option value="لا" data-key="opt_no">لا</option>
+                </select>
+              </div>
+              <span class="error-message" id="err-is-1275"></span>
+            </div>
+
+
+          </div>
+
+          <div class="form-submit-container">
+            <button type="submit" class="btn btn-primary btn-large btn-glow" id="form-submit-btn">
+              <span data-key="btn_submit">إرسال الطلب إلكترونياً</span>
+              <i class="fa-regular fa-paper-plane"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center" id="contact-section-heading" data-key="contact_title">تواصل معنا</h2>
+        <p class="section-subtitle text-center" id="contact-section-sub" data-key="contact_subtitle">يسعدنا الإجابة على استفساراتكم ومرافقتكم في رحلتكم الريادية</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information Card -->
+        <div class="contact-info-card glass-card">
+          <h3 class="contact-card-title" data-key="contact_info_title">معلومات الاتصال</h3>
+          <div class="info-items-list">
+            <div class="info-item">
+              <div class="info-item-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="info-item-content">
+                <span class="info-label" data-key="contact_email_label">البريد الإلكتروني</span>
+                <a href="mailto:contact@afrogate-institute.dz" class="info-link">contact@afrogate-institute.dz</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <div class="info-item-content">
+                <span class="info-label" data-key="contact_phone_label">الهاتف</span>
+                <a href="tel:+213560195050" class="info-link" dir="ltr">+213560195050</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+              <div class="info-item-content">
+                <span class="info-label" data-key="contact_address_label">العنوان</span>
+                <span class="info-text" data-key="contact_address_val">زرالدة الجزائر العاصمة الجزائر</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card glass-card">
+          <h3 class="contact-card-title" data-key="contact_form_title">أرسل لنا رسالة</h3>
+          <form id="contact-message-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name" data-key="contact_name_lbl">الاسم الكامل <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="contact-name" name="name" required placeholder="أدخل اسمك">
+              </div>
+              <span class="error-message" id="err-c-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="contact-email" data-key="contact_email_lbl">البريد الإلكتروني <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="contact-email" name="email" required placeholder="contact@afrogateinstitute.dz">
+              </div>
+              <span class="error-message" id="err-c-email"></span>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" data-key="contact_msg_lbl">الرسالة <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <textarea id="contact-message" name="message" required rows="4" placeholder="اكتب استفسارك أو رسالتك هنا..."></textarea>
+              </div>
+              <span class="error-message" id="err-c-message"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow" id="contact-submit-btn">
+              <span data-key="btn_send_msg">إرسال الرسالة</span>
+              <i class="fa-regular fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN LOGIN SECTION -->
+    <section id="admin-login" class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center" data-key="admin_login_title">تسجيل الدخول للمشرف</h2>
+        <p class="section-subtitle text-center" data-key="admin_login_sub">يرجى إدخال كلمة المرور للوصول إلى لوحة التحكم</p>
+      </div>
+      <div class="form-wrapper glass-card" style="max-width: 400px; margin: 40px auto; padding: 30px;">
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="admin-password" data-key="label_password">كلمة المرور</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="admin-password" required placeholder="••••••••">
+            </div>
+            <span class="error-message" id="err-admin-login" style="margin-top: 8px;"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-glow" style="width: 100%; margin-top: 20px;">
+            <span data-key="btn_login">دخول</span>
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD SECTION -->
+    <section id="dashboard" class="section-container">
+      <div class="section-header" style="position: relative;">
+        <h2 class="section-title text-center" id="dashboard-section-heading" data-key="dashboard_title">لوحة المشرف - إحصائيات التسجيل</h2>
+        <p class="section-subtitle text-center" id="dashboard-section-sub" data-key="dashboard_subtitle">متابعة ومعالجة طلبات المسجلين وتصدير القوائم</p>
+        <button id="btn-admin-logout" class="btn btn-secondary btn-icon" style="position: absolute; left: 0; top: 0; background: rgba(255,50,50,0.1); color: #ff4444; border-color: rgba(255,50,50,0.2);" title="خروج">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+
+      <!-- Dashboard Stats Counters Grid -->
+      <div class="dashboard-stats-grid">
+        <div class="stat-card glass-card stat-total" id="stat-total-card">
+          <div class="stat-header">
+            <span class="stat-label" data-key="stat_total_label">إجمالي المسجلين</span>
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <span class="stat-value" id="stats-total-count">0</span>
+        </div>
+        <div class="stat-card glass-card stat-control" id="stat-registration-control-card">
+          <div class="stat-header">
+            <span class="stat-label" data-key="stat_registration_status_label">حالة التسجيل</span>
+            <div class="stat-icon" id="registration-status-icon"><i class="fa-solid fa-circle-check" style="color: var(--green-primary);"></i></div>
+          </div>
+          <div class="registration-status-control-container">
+            <button class="btn btn-primary btn-glow" id="btn-toggle-registrations" style="width: 100%; margin-top: 10px;">
+              <span id="btn-toggle-registrations-text" data-key="btn_close_registrations">غلق التسجيلات</span>
+              <i class="fa-solid fa-toggle-on" id="toggle-icon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Advanced Settings Area -->
+      <div class="dashboard-controls-card glass-card">
+        <div class="controls-row">
+          <!-- Search Bar -->
+          <div class="search-box" style="max-width: 100%;">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="dash-search-input" placeholder="البحث بالاسم أو اسم المشروع أو الهاتف..." data-key-placeholder="search_placeholder">
+          </div>
+        </div>
+
+        <!-- Utility Export / Print Buttons -->
+        <div class="actions-row">
+          <button class="btn btn-secondary btn-icon" id="btn-export-excel">
+            <i class="fa-regular fa-file-excel"></i>
+            <span data-key="btn_export_excel">تصدير إلى Excel</span>
+          </button>
+          <button class="btn btn-secondary btn-icon" id="btn-export-pdf">
+            <i class="fa-regular fa-file-pdf"></i>
+            <span data-key="btn_export_pdf">تصدير إلى PDF</span>
+          </button>
+          <button class="btn btn-secondary btn-icon" id="btn-print-list">
+            <i class="fa-solid fa-print"></i>
+            <span data-key="btn_print_list">طباعة القوائم</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Campers Data Table Container -->
+      <div class="dashboard-table-container glass-card">
+        <table class="campers-table" id="campers-data-table-el">
+          <thead>
+            <tr>
+              <th data-key="th_name">الاسم واللقب</th>
+              <th data-key="th_phone">رقم الهاتف</th>
+              <th data-key="th_email">البريد الإلكتروني</th>
+              <th data-key="th_project">اسم المشروع</th>
+            </tr>
+          </thead>
+          <tbody id="campers-table-tbody">
+            <!-- Dynamic rows will be rendered here -->
+            <tr class="table-loading-row">
+              <td colspan="4" class="text-center" data-key="table_loading">جاري تحميل البيانات من قاعدة بيانات Supabase...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section id="privacy" class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center" id="privacy-section-heading" data-key="privacy_title">سياسة الخصوصية – AFROGATE CAMP</h2>
+        <p class="section-subtitle text-center" id="privacy-section-sub">آخر تحديث: 2026</p>
+      </div>
+
+      <div class="privacy-content glass-card" style="padding: 40px; max-width: 900px; margin: 0 auto; line-height: 1.8;">
+        <!-- Arabic Version -->
+        <div id="privacy-ar" dir="rtl">
+          <p>نرحب بكم في موقع <strong>AFROGATE CAMP</strong>، ونلتزم بحماية خصوصية جميع المستخدمين والمشاركين. توضح هذه السياسة كيفية جمع البيانات الشخصية واستخدامها وحمايتها عند استخدام الموقع أو تعبئة استمارات التسجيل.</p>
+          
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">1. البيانات التي نقوم بجمعها</h3>
+          <p>عند التسجيل أو التقديم للمشاركة، قد نقوم بجمع البيانات التالية:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>الاسم واللقب.</li>
+            <li>رقم الهاتف.</li>
+            <li>البريد الإلكتروني.</li>
+            <li>اسم المشروع.</li>
+            <li>حالة التخرج (متخرج / غير متخرج).</li>
+            <li>الحالة الدراسية (طالب / غير طالب).</li>
+            <li>معلومات حول المؤسسة الناشئة أو المؤسسة المصغرة.</li>
+            <li>حالة الحصول على وسم LABEL.</li>
+            <li>معلومات حول الاستفادة من أي تمويل.</li>
+            <li>حالة تجسيد المشروع على أرض الواقع.</li>
+            <li>معلومات حول الاستفادة من القرار 1275 (مؤسسة ناشئة أو براءة اختراع).</li>
+            <li>أي معلومات أو ملفات إضافية يختار المستخدم تقديمها.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">2. الغرض من جمع البيانات</h3>
+          <p>يتم استخدام المعلومات للأغراض التالية:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>دراسة طلبات التسجيل والمشاركة.</li>
+            <li>تقييم أهلية المشاركين وفق معايير البرنامج.</li>
+            <li>التواصل مع المتقدمين وإرسال الإشعارات.</li>
+            <li>إعداد القوائم والإحصائيات الخاصة بالمخيم.</li>
+            <li>إصدار الشهادات أو وثائق المشاركة عند الحاجة.</li>
+            <li>تحسين جودة الخدمات وتجربة المستخدم.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">3. سرية المعلومات</h3>
+          <p>يلتزم AFROGATE CAMP بالحفاظ على سرية جميع البيانات الشخصية، ولا يتم استخدامها إلا للأغراض المتعلقة بتنظيم المخيم وإدارة برامجه.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">4. مشاركة البيانات</h3>
+          <p>لا يتم بيع أو تأجير أو مشاركة البيانات الشخصية مع أي طرف ثالث، إلا في الحالات التالية:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>الحصول على موافقة صاحب البيانات.</li>
+            <li>وجود التزام قانوني يفرض ذلك.</li>
+            <li>التعاون مع الجهات المنظمة أو الشركاء الرسميين عند الضرورة لتنفيذ أنشطة المخيم.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">5. حماية البيانات</h3>
+          <p>نعتمد إجراءات تقنية وإدارية مناسبة لحماية البيانات من الوصول غير المصرح به، التعديل أو الحذف غير المشروع، الفقدان أو التسريب أو سوء الاستخدام.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">6. الاحتفاظ بالبيانات</h3>
+          <p>يتم الاحتفاظ بالبيانات طوال الفترة اللازمة لإدارة المخيم وتنفيذ برامجه وإعداد التقارير والإحصائيات، أو وفقًا لما تقتضيه الأنظمة المعمول بها.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">7. حقوق المستخدم</h3>
+          <p>يحق للمستخدم الاطلاع على بياناته الشخصية، طلب تصحيح أي معلومات غير دقيقة، طلب تحديث بياناته، أو طلب حذفها متى كان ذلك ممكنًا قانونيًا ولا يتعارض مع متطلبات إدارة المخيم.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">8. ملفات تعريف الارتباط (Cookies)</h3>
+          <p>قد يستخدم الموقع ملفات تعريف الارتباط لتحسين الأداء وتجربة الاستخدام، مثل حفظ اللغة المفضلة، تذكر إعدادات المستخدم، وتحليل استخدام الموقع وتطوير خدماته.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">9. مسؤولية المستخدم</h3>
+          <p>يتعهد المستخدم بأن جميع المعلومات المقدمة صحيحة ودقيقة وحديثة، ويتحمل مسؤولية أي بيانات غير صحيحة أو مضللة.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">10. تعديل سياسة الخصوصية</h3>
+          <p>يحتفظ AFROGATE CAMP بحق تعديل هذه السياسة في أي وقت، وتصبح النسخة المنشورة على الموقع هي النسخة المعتمدة، ويعد استمرار استخدام الموقع موافقة على التعديلات.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">11. الموافقة</h3>
+          <p>بتعبئة استمارة التسجيل وإرسالها، يقر المستخدم بأنه اطلع على سياسة الخصوصية، ويوافق على جمع ومعالجة بياناته للأغراض المتعلقة بالمخيم، كما يوافق على استخدام معلوماته للتواصل معه وإدارة طلب مشاركته.</p>
+        </div>
+
+        <!-- French Version -->
+        <div id="privacy-fr" dir="ltr" style="display: none;">
+          <p>Nous vous souhaitons la bienvenue sur le site d'<strong>AFROGATE CAMP</strong>. Nous nous engageons à protéger la vie privée de tous les utilisateurs et participants. Cette politique détaille comment nous collectons, utilisons et protégeons vos données personnelles.</p>
+          
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">1. Données collectées</h3>
+          <p>Lors de votre inscription, nous pouvons collecter les données suivantes :</p>
+          <ul style="padding-left: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>Nom et prénom.</li>
+            <li>Numéro de téléphone.</li>
+            <li>Adresse e-mail.</li>
+            <li>Nom du projet.</li>
+            <li>Statut d'obtention de diplôme.</li>
+            <li>Statut d'étudiant.</li>
+            <li>Informations sur la startup ou la micro-entreprise.</li>
+            <li>Statut d'obtention du label LABEL.</li>
+            <li>Informations sur les financements obtenus.</li>
+            <li>Statut de concrétisation du projet sur le terrain.</li>
+            <li>Informations sur le décret 1275 (startup ou brevet).</li>
+            <li>Toute information supplémentaire fournie par l'utilisateur.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">2. Finalité de la collecte</h3>
+          <p>Les informations collectées sont utilisées pour :</p>
+          <ul style="padding-left: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>Étudier les demandes d'inscription et de participation.</li>
+            <li>Évaluer l'éligibilité des participants selon les critères du programme.</li>
+            <li>Communiquer avec les candidats et envoyer les notifications.</li>
+            <li>Établir les listes et statistiques du camp.</li>
+            <li>Délivrer les certificats de participation.</li>
+            <li>Améliorer la qualité des services et l'expérience utilisateur.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">3. Confidentialité des informations</h3>
+          <p>AFROGATE CAMP s'engage à préserver la confidentialité de toutes les données personnelles collectées, qui ne seront utilisées que dans le cadre de l'organisation et du suivi du camp.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">4. Partage des données</h3>
+          <p>Aucune donnée personnelle n'est vendue, louée ou partagée avec des tiers, sauf dans les cas suivants :</p>
+          <ul style="padding-left: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>Consentement exprès de l'utilisateur.</li>
+            <li>Obligation légale.</li>
+            <li>Collaboration nécessaire avec les partenaires officiels pour la mise en œuvre du camp.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">5. Protection des données</h3>
+          <p>Nous appliquons des mesures techniques et administratives adéquates pour protéger vos données contre tout accès non autorisé, modification, perte ou fuite.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">6. Conservation des données</h3>
+          <p>Les données sont conservées pour la durée nécessaire à la gestion du camp, au suivi des participants et à l'établissement des rapports d'activité réglementaires.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">7. Droits de l'utilisateur</h3>
+          <p>Vous disposez d'un droit d'accès, de rectification, de mise à jour et de suppression de vos données personnelles sous réserve des obligations légales.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">8. Cookies</h3>
+          <p>Le site peut utiliser des cookies pour mémoriser vos préférences (langue) et analyser le trafic afin d'améliorer l'expérience de navigation.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">9. Responsabilité de l'utilisateur</h3>
+          <p>L'utilisateur s'engage à fournir des informations exactes et sincères et assume l'entière responsabilité en cas de déclaration erronée ou trompeuse.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">10. Modifications de la politique de confidentialité</h3>
+          <p>AFROGATE CAMP se réserve le droit de modifier cette politique à tout moment. La version en ligne fait foi, et la poursuite de l'utilisation du site vaut acceptation des modifications.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">11. Consentement</h3>
+          <p>En remplissant et en soumettant le formulaire, l'utilisateur confirme avoir pris connaissance et accepté les termes de la présente politique de confidentialité.</p>
+        </div>
+  </section>
+
+    <!-- TERMS AND CONDITIONS SECTION -->
+    <section id="terms" class="section-container">
+      <div class="section-header">
+        <h2 class="section-title text-center" id="terms-section-heading" data-key="terms_title">الشروط والأحكام – AFROGATE CAMP</h2>
+        <p class="section-subtitle text-center" id="terms-section-sub">آخر تحديث: 2026</p>
+      </div>
+
+      <div class="privacy-content glass-card" style="padding: 40px; max-width: 900px; margin: 0 auto; line-height: 1.8;">
+        <!-- Arabic Version -->
+        <div id="terms-ar" dir="rtl">
+          <p>مرحبًا بكم في موقع <strong>AFROGATE CAMP</strong>. تهدف هذه الشروط والأحكام إلى تنظيم استخدام الموقع الإلكتروني وخدمات التسجيل الخاصة بالمخيم، ويُعتبر استخدام الموقع أو إرسال طلب التسجيل موافقةً كاملة على جميع البنود التالية.</p>
+          
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">1. استخدام الموقع</h3>
+          <p>يُخصص هذا الموقع لتقديم المعلومات المتعلقة بالمخيم واستقبال طلبات التسجيل والتواصل مع المشاركين، ويجب استخدامه بطريقة قانونية ومسؤولة تحقق أهدافه.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">2. التسجيل والمعلومات</h3>
+          <p>يلتزم المستخدم بما يلي:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>تقديم معلومات صحيحة وكاملة وحديثة.</li>
+            <li>تحديث البيانات عند الحاجة.</li>
+            <li>تحمل المسؤولية الكاملة عن صحة المعلومات المقدمة.</li>
+            <li>عدم إنشاء أكثر من طلب تسجيل للشخص نفسه إلا عند طلب الإدارة.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">3. دراسة الطلبات</h3>
+          <p>تخضع جميع طلبات التسجيل للمراجعة والتقييم من قبل إدارة AFROGATE CAMP وفقًا للمعايير المعتمدة، ولا يعتبر إرسال الطلب أو استلام رسالة التأكيد قبولًا نهائيًا للمشاركة.</p>
+          <p>وتحتفظ الإدارة بحق:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>قبول الطلب.</li>
+            <li>طلب معلومات أو وثائق إضافية.</li>
+            <li>وضع الطلب قيد المراجعة.</li>
+            <li>رفض الطلب في حال عدم استيفاء الشروط.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">4. التزامات المستخدم</h3>
+          <p>يتعهد المستخدم بـ:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>احترام أنظمة وتعليمات المخيم.</li>
+            <li>عدم استخدام الموقع لأي أغراض غير مشروعة.</li>
+            <li>عدم محاولة اختراق الموقع أو تعطيل خدماته.</li>
+            <li>عدم نشر أو إرسال أي محتوى مسيء أو مضلل أو مخالف للقوانين.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">5. الملكية الفكرية</h3>
+          <p>جميع العناصر الموجودة في الموقع، بما في ذلك:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>الشعار.</li>
+            <li>الهوية البصرية.</li>
+            <li>التصاميم.</li>
+            <li>النصوص.</li>
+            <li>الصور.</li>
+            <li>الأيقونات.</li>
+            <li>المحتوى الرقمي.</li>
+          </ul>
+          <p>هي ملك لـ AFROGATE CAMP أو للجهات المالكة لها، ولا يجوز نسخها أو إعادة استخدامها أو تعديلها أو نشرها دون إذن مسبق.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">6. تعديل المحتوى والخدمات</h3>
+          <p>تحتفظ إدارة AFROGATE CAMP بحق تحديث أو تعديل أو إيقاف أي جزء من الموقع أو خدماته في أي وقت دون إشعار مسبق، بما يحقق مصلحة المشروع وجودة الخدمات.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">7. إلغاء أو تعليق الطلبات</h3>
+          <p>يجوز للإدارة إلغاء أو تعليق أي طلب تسجيل في الحالات التالية:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>تقديم معلومات غير صحيحة أو مضللة.</li>
+            <li>مخالفة هذه الشروط والأحكام.</li>
+            <li>إساءة استخدام الموقع أو خدماته.</li>
+            <li>الإخلال بسير عملية التسجيل أو تنظيم المخيم.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">8. حدود المسؤولية</h3>
+          <p>تسعى إدارة AFROGATE CAMP إلى توفير موقع يعمل بكفاءة عالية، إلا أنها لا تتحمل المسؤولية عن:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>الأعطال التقنية أو انقطاع الخدمة المؤقت.</li>
+            <li>المشاكل الناتجة عن شبكة الإنترنت أو الأجهزة الخاصة بالمستخدم.</li>
+            <li>أي خسائر ناتجة عن إدخال بيانات غير صحيحة من قبل المستخدم.</li>
+          </ul>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">9. التعديلات</h3>
+          <p>يجوز لإدارة AFROGATE CAMP تعديل هذه الشروط والأحكام في أي وقت، وتصبح النسخة المنشورة على الموقع هي النسخة الرسمية المعتمدة، ويعد استمرار استخدام الموقع موافقة على تلك التعديلات.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">10. التواصل والدعم</h3>
+          <p>يمكن للمستخدم التواصل مع إدارة AFROGATE CAMP عبر صفحة "تواصل معنا" للاستفسارات أو طلب المساعدة أو الإبلاغ عن أي مشكلة تتعلق بالموقع أو التسجيل.</p>
+
+          <h3 style="margin-top: 24px; color: var(--blue-primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">11. الموافقة</h3>
+          <p>باستخدام الموقع أو الضغط على زر "إرسال التسجيل"، يقر المستخدم بأنه:</p>
+          <ul style="padding-right: 20px; list-style-type: disc; margin-bottom: 16px;">
+            <li>اطلع على هذه الشروط والأحكام.</li>
+            <li>فهم جميع بنودها.</li>
+            <li>يوافق على الالتزام بها أثناء استخدام الموقع وخدماته.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="main-footer">
+    <div class="footer-container">
+      <!-- Grid Columns -->
+      <div class="footer-grid">
+        <!-- Logo & Brand Pitch -->
+        <div class="footer-col brand-col">
+          <img src="assets/logo.png" alt="AFROGATE CAMP Logo" class="footer-brand-logo" id="footer-logo-img">
+          <p class="footer-pitch" data-key="footer_pitch">منصة ريادية متكاملة لبناء مهارات القيادة وتطوير الأفكار والمشاريع الناشئة في بيئة تجمع بين الطبيعة والابتكار.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-key="footer_quick_links">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home" id="foot-link-home" data-key="nav_home">الرئيسية</a></li>
+            <li><a href="#register" id="foot-link-register" data-key="nav_register">التسجيل</a></li>
+            <li><a href="#contact" id="foot-link-contact" data-key="nav_contact">تواصل معنا</a></li>
+            <li><a href="#dashboard" id="foot-link-dashboard" data-key="nav_dashboard">لوحة المشرف</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-key="footer_legal_links">روابط قانونية</h4>
+          <ul class="footer-links">
+            <li><a href="#privacy" id="foot-link-privacy" data-key="footer_privacy">سياسة الخصوصية</a></li>
+            <li><a href="#terms" id="foot-link-terms" data-key="footer_terms">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Location Info -->
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-key="footer_contact_info">اتصل بنا</h4>
+          <ul class="footer-contact-details">
+            <li><i class="fa-solid fa-envelope"></i> <span>contact@afrogate-institute.dz</span></li>
+            <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+213560195050</span></li>
+            <li><i class="fa-solid fa-location-dot"></i> <span data-key="contact_address_val">زرالدة الجزائر العاصمة الجزائر</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright and Bottom Line -->
+      <div class="footer-bottom">
+        <p class="copyright" id="footer-copyright-text">© 2026 AFROGATE CAMP. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Floating Notification Toast -->
+  <div class="toast-notification" id="toast-message-box">
+    <div class="toast-content">
+      <span class="toast-icon" id="toast-icon-el"><i class="fa-solid fa-circle-check"></i></span>
+      <span class="toast-text" id="toast-text-el">تم إرسال الطلب بنجاح!</span>
+    </div>
+    <button class="toast-close" id="toast-close-btn" aria-label="Close Notification"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
